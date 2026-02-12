@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter-Strike 2 Clone</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Меню -->
+        <div id="main-menu" class="menu active">
+            <div class="menu-content">
+                <h1 class="game-title">COUNTER-STRIKE 2</h1>
+                <div class="menu-buttons">
+                    <button id="start-game" class="menu-btn primary">Начать игру</button>
+                    <button id="settings-btn" class="menu-btn">Настройки</button>
+                    <button id="controls-btn" class="menu-btn">Управление</button>
+                    <button id="exit-btn" class="menu-btn">Выход</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="settings-menu" class="menu">
+            <div class="menu-content">
+                <h2>Настройки</h2>
+                <div class="settings-group">
+                    <label>Чувствительность мыши: <span id="sensitivity-value">5</span></label>
+                    <input type="range" id="mouse-sensitivity" min="1" max="10" value="5">
+                </div>
+                <div class="settings-group">
+                    <label>Громкость звука: <span id="volume-value">70</span>%</label>
+                    <input type="range" id="sound-volume" min="0" max="100" value="70">
+                </div>
+                <div class="settings-group">
+                    <label>Качество графики:</label>
+                    <select id="graphics-quality">
+                        <option value="low">Низкое</option>
+                        <option value="medium" selected>Среднее</option>
+                        <option value="high">Высокое</option>
+                    </select>
+                </div>
+                <button id="back-from-settings" class="menu-btn">Назад</button>
+            </div>
+        </div>
+
+        <!-- Экран управления -->
+        <div id="controls-menu" class="menu">
+            <div class="menu-content">
+                <h2>Управление</h2>
+                <div class="controls-list">
+                    <div class="control-item"><span>W, A, S, D</span> - Движение</div>
+                    <div class="control-item"><span>Мышь</span> - Обзор</div>
+                    <div class="control-item"><span>ЛКМ</span> - Выстрел</div>
+                    <div class="control-item"><span>ПКМ</span> - Прицел</div>
+                    <div class="control-item"><span>R</span> - Перезарядка</div>
+                    <div class="control-item"><span>1, 2, 3</span> - Смена оружия</div>
+                    <div class="control-item"><span>Shift</span> - Бег</div>
+                    <div class="control-item"><span>Ctrl</span> - Присесть</div>
+                    <div class="control-item"><span>Пробел</span> - Прыжок</div>
+                    <div class="control-item"><span>E</span> - Использовать</div>
+                    <div class="control-item"><span>Tab</span> - Счет</div>
+                    <div class="control-item"><span>Esc</span> - Меню</div>
+                </div>
+                <button id="back-from-controls" class="menu-btn">Назад</button>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="hidden">
+            <!-- 3D Canvas -->
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- HUD -->
+            <div id="hud">
+                <!-- Верхняя панель -->
+                <div class="hud-top">
+                    <div class="hud-health">
+                        <div class="health-icon">❤️</div>
+                        <div class="health-bar">
+                            <div id="health-fill" class="health-fill"></div>
+                        </div>
+                        <div id="health-text" class="health-text">100</div>
+                    </div>
+                    <div class="hud-armor">
+                        <div class="armor-icon">🛡️</div>
+                        <div class="armor-bar">
+                            <div id="armor-fill" class="armor-fill"></div>
+                        </div>
+                        <div id="armor-text" class="armor-text">100</div>
+                    </div>
+                    <div class="hud-money">
+                        <div class="money-icon">💰</div>
+                        <div id="money-text" class="money-text">$800</div>
+                    </div>
+                </div>
+
+                <!-- Прицел -->
+                <div id="crosshair" class="crosshair">
+                    <div class="crosshair-line crosshair-top"></div>
+                    <div class="crosshair-line crosshair-bottom"></div>
+                    <div class="crosshair-line crosshair-left"></div>
+                    <div class="crosshair-line crosshair-right"></div>
+                </div>
+
+                <!-- Информация об оружии -->
+                <div class="hud-bottom">
+                    <div class="weapon-info">
+                        <div id="weapon-name" class="weapon-name">AK-47</div>
+                        <div class="ammo-info">
+                            <div id="ammo-current" class="ammo-current">30</div>
+                            <div class="ammo-separator">/</div>
+                            <div id="ammo-reserve" class="ammo-reserve">90</div>
+                        </div>
+                    </div>
+                    <div class="weapon-slots">
+                        <div class="weapon-slot active" data-slot="1">1</div>
+                        <div class="weapon-slot" data-slot="2">2</div>
+                        <div class="weapon-slot" data-slot="3">3</div>
+                    </div>
+                </div>
+
+                <!-- Killfeed -->
+                <div id="killfeed" class="killfeed"></div>
+
+                <!-- Счет -->
+                <div id="scoreboard" class="scoreboard hidden">
+                    <div class="scoreboard-content">
+                        <h3>Счет</h3>
+                        <div class="teams">
+                            <div class="team-score">
+                                <div class="team-name ct">CT: <span id="ct-score">0</span></div>
+                            </div>
+                            <div class="team-score">
+                                <div class="team-name t">T: <span id="t-score">0</span></div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <div class="stat-row">
+                                <span>Убийств:</span>
+                                <span id="player-kills">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Смертей:</span>
+                                <span id="player-deaths">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>K/D:</span>
+                                <span id="player-kd">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Уведомления -->
+                <div id="notifications" class="notifications"></div>
+            </div>
+
+            <!-- Меню паузы -->
+            <div id="pause-menu" class="pause-menu hidden">
+                <div class="pause-content">
+                    <h2>Пауза</h2>
+                    <button id="resume-btn" class="menu-btn primary">Продолжить</button>
+                    <button id="pause-settings-btn" class="menu-btn">Настройки</button>
+                    <button id="exit-to-menu-btn" class="menu-btn">Выход в меню</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран загрузки -->
+        <div id="loading-screen" class="loading-screen hidden">
+            <div class="loading-content">
+                <h2>Загрузка...</h2>
+                <div class="loading-bar">
+                    <div id="loading-fill" class="loading-fill"></div>
+                </div>
+                <div id="loading-text" class="loading-text">Инициализация игры...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Скрыть курсор в игре */
+.game-canvas {
+  cursor: none;
+}
+
+/* Анимация вспышки при выстреле */
+@keyframes muzzleFlash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.muzzle-flash {
+  animation: muzzleFlash 0.1s ease-out;
+}
+
+/* Эффект попадания */
+@keyframes hitMarker {
+  0% { transform: scale(0) rotate(45deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+  100% { transform: scale(1) rotate(45deg); opacity: 0; }
+}
+
+.hit-marker {
+  animation: hitMarker 0.3s ease-out;
+}
+
+/* Прицел */
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+}
+
+.crosshair-line {
+  position: absolute;
+  background: rgba(0, 255, 0, 0.8);
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* Эффект свечения для текста */
+.glow-text {
+  text-shadow: 0 0 10px currentColor,
+               0 0 20px currentColor,
+               0 0 30px currentColor;
+}
+
+/* Стилизация скроллбара */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6B00;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8800;
+}
+
+/* Кастомные утилиты */
+@layer utilities {
+  .text-outline {
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+  }
+  
+  .bg-glass {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 10px currentColor;
+  }
+}
+
+/* Анимация появления элементов HUD */
+.hud-element {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Эффект повреждения экрана */
+.damage-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 40%, rgba(255, 0, 0, 0.3) 100%);
+  animation: damageFlash 0.3s ease-out;
+}
+
+@keyframes damageFlash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Стилизация меню */
+.menu-gradient {
+  background: linear-gradient(135deg, 
+    rgba(255, 107, 0, 0.1) 0%, 
+    rgba(0, 136, 255, 0.1) 100%);
+}
+
+/* Эффект для кнопок */
+.btn-game {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-game::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-game:hover::before {
+  left: 100%;
+}
